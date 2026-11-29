@@ -30,67 +30,67 @@
   ],
   "redirects": [
     {
-      "source": "/evakuaciya-legkovyh",
+      "source": "/evakuaciya-legkovyh{/}?",
       "destination": "/uslugi/evakuaciya-legkovyh/",
       "permanent": true
     },
     {
-      "source": "/evakuaciya-vnedorozhnikov",
+      "source": "/evakuaciya-vnedorozhnikov{/}?",
       "destination": "/uslugi/evakuaciya-vnedorozhnikov/",
       "permanent": true
     },
     {
-      "source": "/evakuaciya-mikroavtobusov",
+      "source": "/evakuaciya-mikroavtobusov{/}?",
       "destination": "/uslugi/gruzovoy-evakuator/",
       "permanent": true
     },
     {
-      "source": "/evakuaciya-mototsiklov",
+      "source": "/evakuaciya-mototsiklov{/}?",
       "destination": "/uslugi/",
       "permanent": true
     },
     {
-      "source": "/gruzovoy-evakuator",
+      "source": "/gruzovoy-evakuator{/}?",
       "destination": "/uslugi/gruzovoy-evakuator/",
       "permanent": true
     },
     {
-      "source": "/evakuaciya-fur",
+      "source": "/evakuaciya-fur{/}?",
       "destination": "/uslugi/gruzovoy-evakuator/",
       "permanent": true
     },
     {
-      "source": "/buksirovka-gruzovikov",
+      "source": "/buksirovka-gruzovikov{/}?",
       "destination": "/uslugi/gruzovoy-evakuator/",
       "permanent": true
     },
     {
-      "source": "/perevozka-spectehniki",
+      "source": "/perevozka-spectehniki{/}?",
       "destination": "/uslugi/perevozka-spectehniki/",
       "permanent": true
     },
     {
-      "source": "/perevozka-selhoztehniki",
+      "source": "/perevozka-selhoztehniki{/}?",
       "destination": "/uslugi/perevozka-spectehniki/",
       "permanent": true
     },
     {
-      "source": "/evakuaciya-posle-dtp",
+      "source": "/evakuaciya-posle-dtp{/}?",
       "destination": "/uslugi/evakuaciya-posle-dtp/",
       "permanent": true
     },
     {
-      "source": "/evakuator-iz-kyuveta",
+      "source": "/evakuator-iz-kyuveta{/}?",
       "destination": "/uslugi/evakuaciya-pri-polomke/",
       "permanent": true
     },
     {
-      "source": "/evakuator-mezhgorod",
+      "source": "/evakuator-mezhgorod{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/ceny",
+      "source": "/ceny{/}?",
       "destination": "/voprosy/",
       "permanent": true
     },
@@ -100,12 +100,12 @@
       "permanent": true
     },
     {
-      "source": "/stati",
+      "source": "/stati{/}?",
       "destination": "/voprosy/",
       "permanent": true
     },
     {
-      "source": "/oblast/rudnyy",
+      "source": "/oblast/rudnyy{/}?",
       "destination": "/rudnyy/",
       "permanent": true
     },
@@ -115,62 +115,62 @@
       "permanent": true
     },
     {
-      "source": "/oblast",
+      "source": "/oblast{/}?",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-aktau",
+      "source": "/mezhgorod/kostanay-aktau{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-atyrau",
+      "source": "/mezhgorod/kostanay-atyrau{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-semey",
+      "source": "/mezhgorod/kostanay-semey{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-taraz",
+      "source": "/mezhgorod/kostanay-taraz{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-kyzylorda",
+      "source": "/mezhgorod/kostanay-kyzylorda{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-turkestan",
+      "source": "/mezhgorod/kostanay-turkestan{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-taldykorgan",
+      "source": "/mezhgorod/kostanay-taldykorgan{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-temirtau",
+      "source": "/mezhgorod/kostanay-temirtau{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-ekibastuz",
+      "source": "/mezhgorod/kostanay-ekibastuz{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-zhezkazgan",
+      "source": "/mezhgorod/kostanay-zhezkazgan{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     },
     {
-      "source": "/mezhgorod/kostanay-konaev",
+      "source": "/mezhgorod/kostanay-konaev{/}?",
       "destination": "/mezhgorod/",
       "permanent": true
     }
