@@ -32,6 +32,7 @@ P = {
     "ig": '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/>',
     "back": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     "chat": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    "bot": '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9" cy="13.5" r="1.3"/><circle cx="15" cy="13.5" r="1.3"/><path d="M9.5 17h5M2 13v3M22 13v3"/>',
     "send": '<path d="M4 12l16-8-6 16-3-7z"/>',
     "shield": '<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
 }
@@ -67,10 +68,9 @@ def footer():
 <div class="f-col"><h4>Сайт</h4><ul>{pages}<li><a href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">WhatsApp</a></li>{f'<li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram {INSTAGRAM_NICK}</a></li>' if INSTAGRAM else ""}</ul></div></div>
 <div class="ftr-b">{logo()}<span>© {datetime.date.today().year} {BRAND}</span><a href="/politika/">Политика конфиденциальности</a><a href="{DEV_URL}" target="_blank" rel="noopener">Разработка и продвижение {DEV_NAME}</a></div></div></footer>
 <div class="mbar">{cta(call_label="Позвонить")}</div>
-<div class="fl" aria-label="Навигация по странице"><button class="fl-b fl-back" type="button" aria-label="Назад" hidden>{ic("back")}</button><button class="fl-b fl-top" type="button" aria-label="Наверх" hidden>{ic("up")}</button><button class="fl-b fl-chat" type="button" aria-label="Задать вопрос в чате" aria-controls="chat" aria-expanded="false">{ic("chat")}<span>Вопрос</span></button></div>
+<div class="fl" aria-label="Навигация по странице"><button class="fl-b fl-back" type="button" aria-label="Назад" hidden>{ic("back")}</button><button class="fl-b fl-top" type="button" aria-label="Наверх" hidden>{ic("up")}</button><button class="fl-b fl-chat" type="button" aria-label="Задать вопрос в чате" aria-controls="chat" aria-expanded="false">{ic("bot")}<span>ИИ-помощник</span></button></div>
 <section class="chat" id="chat" role="dialog" aria-label="Онлайн-помощник" hidden><div class="chat-h"><b>Эвакуатор <i>10</i></b><small>Онлайн-помощник, отвечает сразу</small><button class="chat-x" type="button" aria-label="Закрыть чат">{ic("close")}</button></div>
 <div class="chat-b" id="chatB" aria-live="polite"></div><div class="chat-q" id="chatQ"></div>
-<div class="chat-cta"><a href="tel:{TEL}" data-ev="call">{ic("phone")}Позвонить</a><a href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa" id="chatWa">{ic("wa")}В WhatsApp</a></div>
 <form class="chat-f" id="chatF" autocomplete="off"><label class="sr" for="chatI">Ваш вопрос</label><input id="chatI" type="text" maxlength="500" placeholder="Напишите вопрос…"><button type="submit" aria-label="Отправить">{ic("send")}</button></form></section>'''
 
 ORG = {"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": SITE + "/#org", "name": BRAND,

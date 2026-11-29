@@ -54,7 +54,7 @@
   onScroll();
 
   /* ================= онлайн-помощник ================= */
-  var chat = $("#chat"), fab = $(".fl-chat"), cb = $("#chatB"), cq = $("#chatQ"), cf = $("#chatF"), ci = $("#chatI"), waBtn = $("#chatWa");
+  var chat = $("#chat"), fab = $(".fl-chat"), cb = $("#chatB"), cq = $("#chatQ"), cf = $("#chatF"), ci = $("#chatI");
   if (!chat) return;
   var hist = [], started = false, busy = false, apiOk = true;
   var ROUTES = CFG.routes || [];
@@ -77,12 +77,18 @@
   }
   function add(role, text) {
     var m = document.createElement("div"); m.className = "msg " + (role === "u" ? "msg-u" : "msg-b");
-    m.innerHTML = role === "u" ? esc(text) : linkify(text); cb.appendChild(m); cb.scrollTop = cb.scrollHeight;
+    m.innerHTML = role === "u" ? esc(text) : linkify(text);
+    if (role !== "u" && hist.some(function (h) { return h.role === "user"; })) {
+      $$(".msg-wa", cb).forEach(function (x) { x.remove(); });
+      var a = document.createElement("a"); a.className = "msg-wa"; a.href = waHref(); a.target = "_blank"; a.rel = "noopener"; a.setAttribute("data-ev", "wa");
+      a.textContent = "Продолжить в WhatsApp"; m.appendChild(a);
+    }
+    cb.appendChild(m); cb.scrollTop = cb.scrollHeight;
   }
   function dots() { var t = document.createElement("div"); t.className = "msg msg-b dots"; t.innerHTML = "<i></i><i></i><i></i>"; cb.appendChild(t); cb.scrollTop = cb.scrollHeight; return t; }
   function say(text, quick) {
     var t = dots();
-    setTimeout(function () { t.remove(); add("b", text); hist.push({ role: "assistant", content: text }); setQuick(quick); updWa(); }, Math.min(1300, 350 + text.length * 5));
+    setTimeout(function () { t.remove(); add("b", text); hist.push({ role: "assistant", content: text }); setQuick(quick); }, Math.min(1300, 350 + text.length * 5));
   }
   var QUICK = ["Нужен эвакуатор сейчас", "Сколько стоит?", "Межгород", "Грузовой эвакуатор", "После ДТП", "Работаете ночью?"];
   function setQuick(list) {
@@ -90,14 +96,15 @@
     (list || QUICK).forEach(function (q) { var b = document.createElement("button"); b.type = "button"; b.textContent = q; b.addEventListener("click", function () { ask(q); }); cq.appendChild(b); });
   }
   // WhatsApp из чата — с текстом разговора, чтобы диспетчер сразу видел детали
-  function updWa() {
+  // в конце переписки бот сам даёт ссылку на WhatsApp с текстом разговора — диспетчер сразу видит детали
+  function waHref() {
     var u = hist.filter(function (h) { return h.role === "user"; }).map(function (h) { return h.content; }).join(". ");
     var t = "Здравствуйте! Нужен эвакуатор." + (u ? " " + u.slice(0, 600) : "");
-    waBtn.href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(t);
+    return "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(t);
   }
   function ask(text) {
     text = String(text || "").trim(); if (!text || busy) return;
-    add("u", text); hist.push({ role: "user", content: text }); cq.innerHTML = ""; updWa();
+    add("u", text); hist.push({ role: "user", content: text }); cq.innerHTML = "";
     var local = kb(text);
     if (local && local.instant) return say(local.a, local.q);
     if (!apiOk) return say((local || FALLBACK).a, (local || FALLBACK).q);
@@ -105,13 +112,13 @@
     var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
     fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: hist.slice(-12), page: location.pathname }), signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { if (!j.reply) throw new Error("empty"); clearTimeout(timer); t.remove(); add("b", j.reply); hist.push({ role: "assistant", content: j.reply }); setQuick(local && local.q); updWa(); busy = false; })
+      .then(function (j) { if (!j.reply) throw new Error("empty"); clearTimeout(timer); t.remove(); add("b", j.reply); hist.push({ role: "assistant", content: j.reply }); setQuick(local && local.q); busy = false; })
       .catch(function () { clearTimeout(timer); t.remove(); apiOk = false; busy = false; var r = local || FALLBACK; say(r.a, r.q); });
   }
   cf.addEventListener("submit", function (e) { e.preventDefault(); var v = ci.value; ci.value = ""; ask(v); });
 
   /* ---------- база ответов (работает и без ИИ) ---------- */
-  var CALL = "Позвоните " + PH + " или нажмите «В WhatsApp» под чатом — там можно отправить геолокацию.";
+  var CALL = "Позвоните " + PH + " или напишите в WhatsApp по ссылке ниже — там можно отправить геолокацию.";
   var FALLBACK = { a: "Точный ответ даст диспетчер. " + CALL + " Назовите адрес, марку машины и куда её везти.", q: ["Сколько стоит?", "Межгород", "Что сказать при звонке?"] };
   var routeList = ROUTES.map(function (r) { return r[1]; }).join(", ");
   var KB = [
@@ -125,7 +132,7 @@
     { k: ["дтп", "авари", "разбит", "удар"], a: "Заберём машину после ДТП, когда документы оформлены и её разрешили убрать. Если колёса не крутятся или заблокирован руль — скажите при звонке. Отвезём на стоянку, в сервис, домой или в другой город. Подробнее — /uslugi/evakuaciya-posle-dtp/.", q: ["Сколько стоит?", "Нужен эвакуатор сейчас"] },
     { k: ["не завод", "сломал", "поломк", "заглох", "аккумулятор", "сел"], a: "Если машина не заводится или сломалась в пути — отвезём её в автосервис, гараж или домой. Ремонт на месте не делаем. Подробнее — /uslugi/evakuaciya-pri-polomke/." },
     { k: ["ночь", "ночью", "круглосуточ", "выходн", "праздник", "график", "время работы", "до скольки"], a: H24 ? "Работаем круглосуточно, без выходных и праздников. " + CALL : "Режим работы уточните у диспетчера: " + PH + "." },
-    { k: ["трасс", "дорог", "километр", "км", "геолок", "за городом"], a: "Да, выезжаем на трассы. Назовите трассу и ближайший километровый знак или отправьте геолокацию в WhatsApp — кнопка «В WhatsApp» под чатом." },
+    { k: ["трасс", "дорог", "километр", "км", "геолок", "за городом"], a: "Да, выезжаем на трассы. Назовите трассу и ближайший километровый знак или отправьте геолокацию в WhatsApp — ссылка ниже." },
     { k: ["рудн", "лисаковск", "житикар", "аркалык", "тобыл", "затобол", "качар", "федоровк", "карабалык", "боровск", "денисовк", "пригород", "област", "район"], a: "Работаем по Костанаю, Рудному, Лисаковску, Житикаре, Аркалыку, Тобылу и районам Костанайской области. Про Рудный — /rudnyy/." },
     { k: ["внедорож", "кроссовер", "джип", "полный привод", "4х4", "4x4", "микроавтобус", "минивэн", "габарит"], a: "Возим легковые автомобили, кроссоверы и внедорожники на платформе, а грузовики, автобусы и спецтехнику — на грузовом эвакуаторе — для полного привода это безопаснее. Если машина крупная, назовите марку и модель — диспетчер скажет, подойдёт ли эвакуатор." },
     { pri: 3, k: ["грузов", "камаз", "автобус", "газель", "спецтехник", "трактор", "комбайн", "сельхоз", "фура", "фуру", "тягач", "маз", "ман ", "вольво", "погрузчик", "экскаватор"], a: "Да, есть грузовой эвакуатор: перевозим грузовики, фуры, автобусы, спецтехнику и сельхозтехнику по Костанаю, области и межгород. Назовите марку, модель и примерную массу — диспетчер скажет, подойдёт ли эвакуатор, и назовёт стоимость: " + PH + ". Подробнее — /uslugi/gruzovoy-evakuator/." },
@@ -134,7 +141,7 @@
     { k: ["что сказать", "что нужно", "какие данные", "что сообщить"], a: "Скажите четыре вещи: где машина (адрес, ориентир или километр трассы), какая машина (марка, модель, тип кузова), что случилось и куда везти. Так подача будет быстрее, а цена — точнее." },
     { k: ["оплат", "kaspi", "каспи", "наличн", "перевод", "карт"], a: "Способ оплаты уточните у диспетчера при вызове: " + PH + "." },
     { k: ["штрафстоян", "спецстоян", "забрали", "эвакуировали"], a: "Мы не работаем со штрафстоянками — машины туда отправляет полиция. Если нужно перевезти машину после того, как вы её забрали, звоните: " + PH + "." },
-    { k: ["номер", "телефон", "контакт", "whatsapp", "ватсап", "позвон"], instant: 1, a: "Телефон и WhatsApp: " + PH + ". Кнопки «Позвонить» и «В WhatsApp» — прямо под чатом." },
+    { k: ["номер", "телефон", "контакт", "whatsapp", "ватсап", "позвон"], instant: 1, a: "Телефон и WhatsApp: " + PH + ". Номер можно нажать, а ссылка на WhatsApp — ниже." },
   ];
   function kb(text) {
     var t = " " + text.toLowerCase().replace(/ё/g, "е") + " ", best = null, sc = 0;
