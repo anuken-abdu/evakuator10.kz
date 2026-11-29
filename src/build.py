@@ -417,7 +417,7 @@ def build_meta():
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "standalone", "background_color": "#0f1012", "theme_color": "#0f1012",
         "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
-    svc = "\n".join(f"- {s['h1']} ({s['short'].lower()}): {SITE_URL}/{s['slug']}/" for s in SERVICES)
+    svc = "\n".join(f"- {s['h1']} ({s['short'][:1].lower() + s['short'][1:]}): {SITE_URL}/{s['slug']}/" for s in SERVICES)
     pr = ("\n## Цены\n" + "\n".join(f"- {a}: {b}" for a, b in PRICES) + "\n- Точную сумму называем до выезда.\n") if PRICES else ""
     llms = f"""# {BRAND} — эвакуатор {CITY_IN}
 
