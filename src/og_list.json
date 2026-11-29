@@ -1,0 +1,94 @@
+{
+ "/": [
+  "home",
+  "Эвакуатор в Костанае"
+ ],
+ "/uslugi/": [
+  "uslugi",
+  "Услуги эвакуатора в Костанае"
+ ],
+ "/uslugi/evakuaciya-legkovyh/": [
+  "uslugi-evakuaciya-legkovyh",
+  "Легковые автомобили"
+ ],
+ "/uslugi/evakuaciya-vnedorozhnikov/": [
+  "uslugi-evakuaciya-vnedorozhnikov",
+  "Внедорожники и кроссоверы"
+ ],
+ "/uslugi/gruzovoy-evakuator/": [
+  "uslugi-gruzovoy-evakuator",
+  "Грузовой эвакуатор"
+ ],
+ "/uslugi/perevozka-spectehniki/": [
+  "uslugi-perevozka-spectehniki",
+  "Спецтехника и сельхозтехника"
+ ],
+ "/uslugi/evakuaciya-posle-dtp/": [
+  "uslugi-evakuaciya-posle-dtp",
+  "Эвакуация после ДТП"
+ ],
+ "/uslugi/evakuaciya-pri-polomke/": [
+  "uslugi-evakuaciya-pri-polomke",
+  "Поломка на дороге"
+ ],
+ "/mezhgorod/": [
+  "mezhgorod",
+  "Межгород из Костаная"
+ ],
+ "/mezhgorod/kostanay-astana/": [
+  "mezhgorod-kostanay-astana",
+  "Костанай — Астана"
+ ],
+ "/mezhgorod/kostanay-almaty/": [
+  "mezhgorod-kostanay-almaty",
+  "Костанай — Алматы"
+ ],
+ "/mezhgorod/kostanay-aktobe/": [
+  "mezhgorod-kostanay-aktobe",
+  "Костанай — Актобе"
+ ],
+ "/mezhgorod/kostanay-karaganda/": [
+  "mezhgorod-kostanay-karaganda",
+  "Костанай — Караганда"
+ ],
+ "/mezhgorod/kostanay-petropavlovsk/": [
+  "mezhgorod-kostanay-petropavlovsk",
+  "Костанай — Петропавловск"
+ ],
+ "/mezhgorod/kostanay-kokshetau/": [
+  "mezhgorod-kostanay-kokshetau",
+  "Костанай — Кокшетау"
+ ],
+ "/mezhgorod/kostanay-pavlodar/": [
+  "mezhgorod-kostanay-pavlodar",
+  "Костанай — Павлодар"
+ ],
+ "/mezhgorod/kostanay-uralsk/": [
+  "mezhgorod-kostanay-uralsk",
+  "Костанай — Уральск"
+ ],
+ "/mezhgorod/kostanay-shymkent/": [
+  "mezhgorod-kostanay-shymkent",
+  "Костанай — Шымкент"
+ ],
+ "/mezhgorod/kostanay-ust-kamenogorsk/": [
+  "mezhgorod-kostanay-ust-kamenogorsk",
+  "Костанай — Усть-Каменогорск"
+ ],
+ "/rudnyy/": [
+  "rudnyy",
+  "Эвакуатор в Рудном"
+ ],
+ "/voprosy/": [
+  "voprosy",
+  "Вопросы об эвакуаторе"
+ ],
+ "/kontakty/": [
+  "kontakty",
+  "Контакты"
+ ],
+ "/politika/": [
+  "politika",
+  "Политика конфиденциальности"
+ ]
+}
