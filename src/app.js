@@ -53,6 +53,28 @@
   window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  /* приложение: установка с сайта */
+  (function () {
+    var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    var deferred = null, ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var hide = function () { all("[data-install]").forEach(function (b) { (b.closest("li") || b).hidden = true; }); };
+    if (standalone) hide();
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+    window.addEventListener("appinstalled", function () { deferred = null; hide(); });
+    all("[data-install]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        if (deferred) { e.preventDefault(); deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); }
+        else if (b.tagName === "BUTTON") {
+          var t = all(".ins")[ios ? 1 : 0];
+          if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.add("ins-on"); setTimeout(function () { t.classList.remove("ins-on"); }, 2200); }
+        }
+      });
+    });
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost"))
+      window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  })();
+
   /* ================= онлайн-помощник ================= */
   var chat = $("#chat"), fab = $(".fl-chat"), cb = $("#chatB"), cq = $("#chatQ"), cf = $("#chatF"), ci = $("#chatI");
   if (!chat) return;
@@ -61,11 +83,16 @@
   var PH = CFG.phone || "", H24 = !!CFG.h24;
 
   function openChat() {
+    if (!chat.hidden) return;
     chat.hidden = false; body.classList.add("chat-open"); fab.setAttribute("aria-expanded", "true");
+    try { if (!(history.state && history.state.chat)) history.pushState({ chat: 1 }, ""); } catch (e) {}
     if (!started) { started = true; say("Здравствуйте! Я онлайн-помощник эвакуатора в Костанае. Подскажу по вызову, межгороду и стоимости. Что случилось с машиной и где она сейчас?", QUICK); }
     if (window.innerWidth > 767) setTimeout(function () { ci.focus(); }, 50);
   }
-  function closeChat() { if (chat.hidden) return; chat.hidden = true; body.classList.remove("chat-open"); fab.setAttribute("aria-expanded", "false"); fab.focus(); }
+  function hideChat() { if (chat.hidden) return; chat.hidden = true; body.classList.remove("chat-open"); fab.setAttribute("aria-expanded", "false"); fab.focus(); }
+  function closeChat() { if (chat.hidden) return; if (history.state && history.state.chat) history.back(); else hideChat(); }
+  window.addEventListener("popstate", function () { if (!(history.state && history.state.chat)) hideChat(); });
+  if (/[?&]chat=1/.test(location.search)) setTimeout(openChat, 300);
   fab.addEventListener("click", function () { chat.hidden ? openChat() : closeChat(); });
   $(".chat-x").addEventListener("click", closeChat);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setNav(false); closeChat(); } });
@@ -149,4 +176,5 @@
     if (best && !best.a) return null;
     return best ? { a: best.a, q: best.q, instant: best.instant } : null;
   }
+
 })();

@@ -65,7 +65,7 @@ def footer():
 <div class="ftr-top"><a class="ftr-tel" href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a><p>{HOURS + ". " if HOURS else ""}{CITY}, {SAT["name"]}, {REGION}, межгород по всему Казахстану.</p></div>
 <div class="ftr-g"><div class="f-col"><h4>Услуги</h4><ul>{svc}<li><a href="/mezhgorod/">Межгород</a></li></ul></div>
 <div class="f-col"><h4>Межгород</h4><ul>{rts}</ul></div>
-<div class="f-col"><h4>Сайт</h4><ul>{pages}<li><a href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">WhatsApp</a></li>{f'<li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram {INSTAGRAM_NICK}</a></li>' if INSTAGRAM else ""}</ul></div></div>
+<div class="f-col"><h4>Сайт</h4><ul>{pages}<li><a href="/prilozhenie/" data-install>Скачать приложение</a></li><li><a href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">WhatsApp</a></li>{f'<li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram {INSTAGRAM_NICK}</a></li>' if INSTAGRAM else ""}</ul></div></div>
 <div class="ftr-b">{logo()}<span>© {datetime.date.today().year} {BRAND}</span><a href="/politika/">Политика конфиденциальности</a><a href="{DEV_URL}" target="_blank" rel="noopener">Разработка и продвижение {DEV_NAME}</a></div></div></footer>
 <div class="mbar">{cta(call_label="Позвонить")}</div>
 <div class="fl" aria-label="Навигация по странице"><button class="fl-b fl-back" type="button" aria-label="Назад" hidden>{ic("back")}</button><button class="fl-b fl-top" type="button" aria-label="Наверх" hidden>{ic("up")}</button><button class="fl-b fl-chat" type="button" aria-label="Задать вопрос в чате" aria-controls="chat" aria-expanded="false">{ic("bot")}<span>ИИ-помощник</span></button></div>
@@ -94,7 +94,7 @@ def ld_svc(name, desc, url, area=None):
 OG = {}   # url → (файл, заголовок)
 def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=None):
     og = og or ("home" if url == "/" else url.strip("/").replace("/", "-"))
-    if url != "/404/": OG[url] = (og, og_title or title.split(" — ")[0].split(" | ")[0])
+    if url not in ("/404/", "/offline/"): OG[url] = (og, og_title or title.split(" — ")[0].split(" | ")[0])
     lds = [ORG] + list(ld)
     if crumbs: lds.append(ld_crumbs([("/", "Главная")] + crumbs))
     if url == "/": lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "inLanguage": "ru"})
@@ -119,6 +119,7 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{full}">
 <meta property="og:image" content="{SITE}/assets/img/og/{og}.jpg?v={VER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Эвакуатор 10"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="/assets/fonts/tenor-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/commissioner-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
@@ -244,8 +245,36 @@ def build_misc():
     body = f"""<section class="ph ph-s"><div class="wrap ph-in"><!--CRUMBS--><h1>Политика конфиденциальности</h1><p>Как сайт {DOMAIN} обрабатывает данные посетителей.</p></div></section>
 <section class="blk"><div class="wrap prose">{"".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in S)}</div></section>"""
     write("/politika/", page("/politika/", f"Политика конфиденциальности — {BRAND}", f"Политика обработки данных посетителей сайта {DOMAIN}.", body, crumbs=[("/politika/", "Политика конфиденциальности")], og_title="Политика конфиденциальности"))
+    inst = [("Android", "Нажмите «Установить приложение» и подтвердите. Если кнопка не сработала, откройте меню Chrome и выберите «Установить приложение» или «Добавить на главный экран»."),
+            ("iPhone", "Откройте сайт в Safari, нажмите «Поделиться» внизу экрана, выберите «На экран Домой» и «Добавить»."),
+            ("Компьютер", "В Chrome или Edge нажмите значок установки справа в адресной строке или выберите в меню «Установить».")]
+    body = f"""<section class="ph"><div class="wrap ph-in"><!--CRUMBS--><h1>Приложение «Эвакуатор 10»</h1><p>Иконка на главном экране телефона: звонок диспетчеру, WhatsApp с геолокацией и онлайн-помощник в одно касание. Бесплатно, прямо с сайта, без Play Market и App Store.</p>
+<p class="inst"><button class="btn btn-a" type="button" data-install><span>Установить приложение</span>{ic("arrow")}</button></p></div></section>
+{blk("Как установить", '<dl class="sheet">' + "".join(f'<div class="ins"><dt>{a}</dt><dd>{d}</dd></div>' for a, d in inst) + "</dl>")}
+{blk("Что внутри", ck(["Звонок диспетчеру в одно касание", "WhatsApp — можно сразу отправить геолокацию", "Онлайн-помощник: подскажет по вызову, межгороду и стоимости", "Услуги, межгород и контакты", "Открывается быстро, просмотренные страницы доступны даже без интернета"]))}{call_band()}"""
+    write("/prilozhenie/", page("/prilozhenie/", f"Приложение «Эвакуатор 10» — эвакуатор {CITY_IN}", f"Установите приложение эвакуатора {CITY_IN} на телефон: звонок, WhatsApp с геолокацией и онлайн-помощник. Бесплатно, прямо с сайта.", body, crumbs=[("/prilozhenie/", "Приложение")], og_title="Приложение"))
+    body = f"""<section class="ph ph-s"><div class="wrap ph-in"><h1>Нет подключения к интернету</h1><p>Проверьте связь и обновите страницу. Позвонить диспетчеру можно и без интернета.</p>{cta()}</div></section>"""
+    write("/offline/", page("/offline/", f"Нет связи — {BRAND}", "Нет подключения к интернету.", body, og="home").replace('content="index,follow,max-image-preview:large"', 'content="noindex"'))
     body = f"""<section class="ph ph-s"><div class="wrap ph-in"><h1>Страница не найдена</h1><p>Возможно, она была перемещена. Нужен эвакуатор — звоните.</p>{cta()}</div></section>{blk("Что перевозим", svc_rows())}"""
     write("/404/", page("/404/", f"Страница не найдена — {BRAND}", "Страница не найдена.", body, og="home").replace('content="index,follow,max-image-preview:large"', 'content="noindex"'))
+
+SW_JS = """const C = "ev10-__VER__";
+const CORE = ["/", "/offline/", "/assets/styles.css?v=__VER__", "/assets/app.js?v=__VER__"];
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
+self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", (e) => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
+  if (r.mode === "navigate") {
+    e.respondWith(fetch(r).then((res) => { const cp = res.clone(); caches.open(C).then((c) => c.put(r, cp)); return res; })
+      .catch(() => caches.match(r).then((m) => m || caches.match("/offline/"))));
+    return;
+  }
+  if (u.pathname.startsWith("/assets/")) {
+    e.respondWith(caches.match(r).then((m) => m || fetch(r).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(C).then((c) => c.put(r, cp)); } return res; })));
+  }
+});
+"""
 
 def build_meta():
     urls = [u for u in OG if u != "/404/"]
@@ -263,8 +292,19 @@ def build_meta():
          f"## {REGION}", f"- [Эвакуатор {SAT['v']}]({SITE}/{SAT['slug']}/)", "- Города: " + ", ".join(TOWNS), "- Районные центры: " + ", ".join(DISTRICT_CENTERS), "", "## Как вызвать"] + \
          [f"- {t}: {d}" for t, d in CALL_INFO] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
-    (DIST / "site.webmanifest").write_text(json.dumps({"name": BRAND, "short_name": "Эвакуатор", "start_url": "/", "display": "browser", "background_color": "#f1efea", "theme_color": "#f1efea",
-        "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
+    (DIST / "site.webmanifest").write_text(json.dumps({
+        "id": "/", "name": f"{BRAND} — эвакуатор {CITY_IN}", "short_name": "Эвакуатор 10", "lang": "ru",
+        "description": f"Эвакуатор {CITY_IN}: звонок диспетчеру, WhatsApp с геолокацией, онлайн-помощник, межгород по Казахстану.",
+        "start_url": "/?source=app", "scope": "/", "display": "standalone", "orientation": "portrait",
+        "background_color": "#f1efea", "theme_color": "#f1efea", "categories": ["auto", "business"],
+        "icons": [{"src": f"/icon-192.png?v={VER}", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                  {"src": f"/icon-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                  {"src": f"/icon-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+        "shortcuts": [{"name": "Онлайн-помощник", "short_name": "Помощник", "url": "/?chat=1"},
+                      {"name": "Межгород", "short_name": "Межгород", "url": "/mezhgorod/"},
+                      {"name": "Грузовой эвакуатор", "short_name": "Грузовой", "url": "/uslugi/gruzovoy-evakuator/"},
+                      {"name": "Контакты", "short_name": "Контакты", "url": "/kontakty/"}]}, ensure_ascii=False), encoding="utf-8")
+    (DIST / "sw.js").write_text(SW_JS.replace("__VER__", VER), encoding="utf-8")
     (ROOT / "src" / "og_list.json").write_text(json.dumps(OG, ensure_ascii=False, indent=1), encoding="utf-8")
 
 def build_assets():

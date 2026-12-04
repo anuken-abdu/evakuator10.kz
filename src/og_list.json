@@ -90,5 +90,9 @@
  "/politika/": [
   "politika",
   "Политика конфиденциальности"
+ ],
+ "/prilozhenie/": [
+  "prilozhenie",
+  "Приложение"
  ]
 }

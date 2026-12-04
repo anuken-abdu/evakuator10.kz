@@ -285,3 +285,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .chat-open .mbar{display:none}
 }
 @media (prefers-reduced-motion:reduce){.dots i{animation:none}}
+
+/* приложение */
+.ins{transition:box-shadow .2s,background-color .2s}.ins-on{background:rgba(47,93,80,.08);box-shadow:inset 3px 0 0 #2f5d50}
+[data-install][hidden],li[hidden]{display:none}
+.inst{margin-top:24px}.inst .btn{width:auto}@media (max-width:767px){.inst .btn{width:100%}}
